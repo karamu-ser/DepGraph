@@ -1,0 +1,2277 @@
+{
+    "applications": [
+        {
+            "id": "APP001",
+            "name": "application_1"
+        },
+        {
+            "id": "APP002",
+            "name": "application_2"
+        },
+        {
+            "id": "APP003",
+            "name": "application_3"
+        },
+        {
+            "id": "APP004",
+            "name": "application_4"
+        },
+        {
+            "id": "APP005",
+            "name": "application_5"
+        },
+        {
+            "id": "APP006",
+            "name": "application_6"
+        },
+        {
+            "id": "APP007",
+            "name": "application_7"
+        },
+        {
+            "id": "APP008",
+            "name": "application_8"
+        },
+        {
+            "id": "APP009",
+            "name": "application_9"
+        },
+        {
+            "id": "APP010",
+            "name": "application_10"
+        }
+    ],
+    "components": [
+        {
+            "id": "LIB001",
+            "name": "library_1",
+            "version": "1.0.4"
+        },
+        {
+            "id": "LIB002",
+            "name": "library_2",
+            "version": "2.3.2"
+        },
+        {
+            "id": "LIB003",
+            "name": "library_3",
+            "version": "1.8.1"
+        },
+        {
+            "id": "LIB004",
+            "name": "library_4",
+            "version": "5.6.0"
+        },
+        {
+            "id": "LIB005",
+            "name": "library_5",
+            "version": "1.1.3"
+        },
+        {
+            "id": "LIB006",
+            "name": "library_6",
+            "version": "2.8.9"
+        },
+        {
+            "id": "LIB007",
+            "name": "library_7",
+            "version": "1.8.3"
+        },
+        {
+            "id": "LIB008",
+            "name": "library_8",
+            "version": "5.6.3"
+        },
+        {
+            "id": "LIB009",
+            "name": "library_9",
+            "version": "4.9.4"
+        },
+        {
+            "id": "LIB010",
+            "name": "library_10",
+            "version": "1.2.6"
+        },
+        {
+            "id": "LIB011",
+            "name": "library_11",
+            "version": "3.4.2"
+        },
+        {
+            "id": "LIB012",
+            "name": "library_12",
+            "version": "2.5.1"
+        },
+        {
+            "id": "LIB013",
+            "name": "library_13",
+            "version": "1.6.1"
+        },
+        {
+            "id": "LIB014",
+            "name": "library_14",
+            "version": "3.5.9"
+        },
+        {
+            "id": "LIB015",
+            "name": "library_15",
+            "version": "3.0.7"
+        },
+        {
+            "id": "LIB016",
+            "name": "library_16",
+            "version": "5.1.6"
+        },
+        {
+            "id": "LIB017",
+            "name": "library_17",
+            "version": "1.8.4"
+        },
+        {
+            "id": "LIB018",
+            "name": "library_18",
+            "version": "5.5.9"
+        },
+        {
+            "id": "LIB019",
+            "name": "library_19",
+            "version": "2.1.0"
+        },
+        {
+            "id": "LIB020",
+            "name": "library_20",
+            "version": "2.4.1"
+        },
+        {
+            "id": "LIB021",
+            "name": "library_21",
+            "version": "2.1.6"
+        },
+        {
+            "id": "LIB022",
+            "name": "library_22",
+            "version": "3.7.5"
+        },
+        {
+            "id": "LIB023",
+            "name": "library_23",
+            "version": "2.5.5"
+        },
+        {
+            "id": "LIB024",
+            "name": "library_24",
+            "version": "2.4.1"
+        },
+        {
+            "id": "LIB025",
+            "name": "library_25",
+            "version": "5.2.8"
+        },
+        {
+            "id": "LIB026",
+            "name": "library_26",
+            "version": "2.2.7"
+        },
+        {
+            "id": "LIB027",
+            "name": "library_27",
+            "version": "4.4.8"
+        },
+        {
+            "id": "LIB028",
+            "name": "library_28",
+            "version": "2.5.0"
+        },
+        {
+            "id": "LIB029",
+            "name": "library_29",
+            "version": "2.0.5"
+        },
+        {
+            "id": "LIB030",
+            "name": "library_30",
+            "version": "4.4.1"
+        },
+        {
+            "id": "LIB031",
+            "name": "library_31",
+            "version": "2.9.5"
+        },
+        {
+            "id": "LIB032",
+            "name": "library_32",
+            "version": "2.7.6"
+        },
+        {
+            "id": "LIB033",
+            "name": "library_33",
+            "version": "4.2.4"
+        },
+        {
+            "id": "LIB034",
+            "name": "library_34",
+            "version": "2.3.8"
+        },
+        {
+            "id": "LIB035",
+            "name": "library_35",
+            "version": "5.4.9"
+        },
+        {
+            "id": "LIB036",
+            "name": "library_36",
+            "version": "4.9.6"
+        },
+        {
+            "id": "LIB037",
+            "name": "library_37",
+            "version": "3.3.2"
+        },
+        {
+            "id": "LIB038",
+            "name": "library_38",
+            "version": "5.7.1"
+        },
+        {
+            "id": "LIB039",
+            "name": "library_39",
+            "version": "1.1.2"
+        },
+        {
+            "id": "LIB040",
+            "name": "library_40",
+            "version": "2.6.9"
+        },
+        {
+            "id": "LIB041",
+            "name": "library_41",
+            "version": "1.6.6"
+        },
+        {
+            "id": "LIB042",
+            "name": "library_42",
+            "version": "5.7.8"
+        },
+        {
+            "id": "LIB043",
+            "name": "library_43",
+            "version": "3.8.0"
+        },
+        {
+            "id": "LIB044",
+            "name": "library_44",
+            "version": "1.8.4"
+        },
+        {
+            "id": "LIB045",
+            "name": "library_45",
+            "version": "3.1.4"
+        },
+        {
+            "id": "LIB046",
+            "name": "library_46",
+            "version": "4.2.7"
+        },
+        {
+            "id": "LIB047",
+            "name": "library_47",
+            "version": "1.4.8"
+        },
+        {
+            "id": "LIB048",
+            "name": "library_48",
+            "version": "2.8.1"
+        },
+        {
+            "id": "LIB049",
+            "name": "library_49",
+            "version": "3.8.9"
+        },
+        {
+            "id": "LIB050",
+            "name": "library_50",
+            "version": "2.2.5"
+        },
+        {
+            "id": "LIB051",
+            "name": "library_51",
+            "version": "2.8.8"
+        },
+        {
+            "id": "LIB052",
+            "name": "library_52",
+            "version": "1.9.5"
+        },
+        {
+            "id": "LIB053",
+            "name": "library_53",
+            "version": "4.0.1"
+        },
+        {
+            "id": "LIB054",
+            "name": "library_54",
+            "version": "3.4.3"
+        },
+        {
+            "id": "LIB055",
+            "name": "library_55",
+            "version": "1.3.9"
+        },
+        {
+            "id": "LIB056",
+            "name": "library_56",
+            "version": "1.1.7"
+        },
+        {
+            "id": "LIB057",
+            "name": "library_57",
+            "version": "1.8.2"
+        },
+        {
+            "id": "LIB058",
+            "name": "library_58",
+            "version": "2.7.8"
+        },
+        {
+            "id": "LIB059",
+            "name": "library_59",
+            "version": "2.4.8"
+        },
+        {
+            "id": "LIB060",
+            "name": "library_60",
+            "version": "5.6.3"
+        },
+        {
+            "id": "LIB061",
+            "name": "library_61",
+            "version": "5.3.4"
+        },
+        {
+            "id": "LIB062",
+            "name": "library_62",
+            "version": "4.5.7"
+        },
+        {
+            "id": "LIB063",
+            "name": "library_63",
+            "version": "5.7.1"
+        },
+        {
+            "id": "LIB064",
+            "name": "library_64",
+            "version": "2.3.1"
+        },
+        {
+            "id": "LIB065",
+            "name": "library_65",
+            "version": "3.0.9"
+        },
+        {
+            "id": "LIB066",
+            "name": "library_66",
+            "version": "5.3.9"
+        },
+        {
+            "id": "LIB067",
+            "name": "library_67",
+            "version": "2.0.1"
+        },
+        {
+            "id": "LIB068",
+            "name": "library_68",
+            "version": "1.3.1"
+        },
+        {
+            "id": "LIB069",
+            "name": "library_69",
+            "version": "1.5.1"
+        },
+        {
+            "id": "LIB070",
+            "name": "library_70",
+            "version": "5.3.4"
+        },
+        {
+            "id": "LIB071",
+            "name": "library_71",
+            "version": "4.3.8"
+        },
+        {
+            "id": "LIB072",
+            "name": "library_72",
+            "version": "2.9.9"
+        },
+        {
+            "id": "LIB073",
+            "name": "library_73",
+            "version": "4.3.7"
+        },
+        {
+            "id": "LIB074",
+            "name": "library_74",
+            "version": "4.3.1"
+        },
+        {
+            "id": "LIB075",
+            "name": "library_75",
+            "version": "1.6.5"
+        },
+        {
+            "id": "LIB076",
+            "name": "library_76",
+            "version": "4.6.7"
+        },
+        {
+            "id": "LIB077",
+            "name": "library_77",
+            "version": "1.1.0"
+        },
+        {
+            "id": "LIB078",
+            "name": "library_78",
+            "version": "4.5.1"
+        },
+        {
+            "id": "LIB079",
+            "name": "library_79",
+            "version": "2.3.3"
+        },
+        {
+            "id": "LIB080",
+            "name": "library_80",
+            "version": "5.7.2"
+        },
+        {
+            "id": "LIB081",
+            "name": "library_81",
+            "version": "4.2.4"
+        },
+        {
+            "id": "LIB082",
+            "name": "library_82",
+            "version": "4.3.1"
+        },
+        {
+            "id": "LIB083",
+            "name": "library_83",
+            "version": "4.8.1"
+        },
+        {
+            "id": "LIB084",
+            "name": "library_84",
+            "version": "1.8.0"
+        },
+        {
+            "id": "LIB085",
+            "name": "library_85",
+            "version": "1.3.2"
+        },
+        {
+            "id": "LIB086",
+            "name": "library_86",
+            "version": "4.7.7"
+        },
+        {
+            "id": "LIB087",
+            "name": "library_87",
+            "version": "2.6.0"
+        },
+        {
+            "id": "LIB088",
+            "name": "library_88",
+            "version": "2.6.0"
+        },
+        {
+            "id": "LIB089",
+            "name": "library_89",
+            "version": "4.4.7"
+        },
+        {
+            "id": "LIB090",
+            "name": "library_90",
+            "version": "3.6.8"
+        },
+        {
+            "id": "LIB091",
+            "name": "library_91",
+            "version": "4.2.3"
+        },
+        {
+            "id": "LIB092",
+            "name": "library_92",
+            "version": "3.3.0"
+        },
+        {
+            "id": "LIB093",
+            "name": "library_93",
+            "version": "5.8.0"
+        },
+        {
+            "id": "LIB094",
+            "name": "library_94",
+            "version": "3.0.0"
+        },
+        {
+            "id": "LIB095",
+            "name": "library_95",
+            "version": "5.7.8"
+        },
+        {
+            "id": "LIB096",
+            "name": "library_96",
+            "version": "5.2.0"
+        },
+        {
+            "id": "LIB097",
+            "name": "library_97",
+            "version": "5.1.2"
+        },
+        {
+            "id": "LIB098",
+            "name": "library_98",
+            "version": "1.9.1"
+        },
+        {
+            "id": "LIB099",
+            "name": "library_99",
+            "version": "2.6.1"
+        },
+        {
+            "id": "LIB100",
+            "name": "library_100",
+            "version": "5.3.9"
+        }
+    ],
+    "dependencies": [
+        {
+            "source_id": "APP001",
+            "target_id": "LIB077",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB006",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB080",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB011",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB054",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB085",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB075",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB073",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB067",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB041",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB027",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB086",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB092",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP001",
+            "target_id": "LIB031",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB051",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB017",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB086",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB083",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB039",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB059",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB041",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB097",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB010",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB002",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB080",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB073",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB013",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP002",
+            "target_id": "LIB069",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB028",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB065",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB017",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB045",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB009",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB032",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB048",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB037",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB021",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB057",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB070",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB091",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB039",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP003",
+            "target_id": "LIB079",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB084",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB068",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB002",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB086",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB071",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB039",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB085",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB014",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB018",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB015",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB096",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB020",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB035",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP004",
+            "target_id": "LIB037",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB078",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB027",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB092",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB044",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB088",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB082",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB065",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB063",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB033",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB007",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB012",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB055",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB036",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP005",
+            "target_id": "LIB006",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB001",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB043",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB099",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB017",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB082",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB034",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB021",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB095",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB057",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB071",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB091",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB055",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB072",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB002",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP006",
+            "target_id": "LIB015",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB010",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB089",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB020",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB070",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB005",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB048",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB075",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB071",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB019",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB056",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB017",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB006",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB040",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB047",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP007",
+            "target_id": "LIB046",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB027",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB088",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB032",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB086",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB014",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB046",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB100",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB072",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB053",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB080",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB096",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB020",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB031",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB021",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP008",
+            "target_id": "LIB023",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB053",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB004",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB023",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB095",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB043",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB086",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB032",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB035",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB021",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB090",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB014",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB049",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB005",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB061",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP009",
+            "target_id": "LIB029",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB026",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB059",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB045",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB040",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB030",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB029",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB004",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB085",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB025",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB052",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB043",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB036",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB009",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB099",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "APP010",
+            "target_id": "LIB083",
+            "source_type": "Application",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB001",
+            "target_id": "LIB002",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB002",
+            "target_id": "LIB003",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB003",
+            "target_id": "LIB004",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB004",
+            "target_id": "LIB005",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB005",
+            "target_id": "LIB006",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB006",
+            "target_id": "LIB007",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB007",
+            "target_id": "LIB008",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB008",
+            "target_id": "LIB009",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB009",
+            "target_id": "LIB010",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB010",
+            "target_id": "LIB011",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB011",
+            "target_id": "LIB012",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB012",
+            "target_id": "LIB013",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB013",
+            "target_id": "LIB014",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB014",
+            "target_id": "LIB015",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB015",
+            "target_id": "LIB016",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB016",
+            "target_id": "LIB017",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB017",
+            "target_id": "LIB018",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB018",
+            "target_id": "LIB019",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB019",
+            "target_id": "LIB020",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB020",
+            "target_id": "LIB021",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB021",
+            "target_id": "LIB022",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB022",
+            "target_id": "LIB023",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB023",
+            "target_id": "LIB024",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB024",
+            "target_id": "LIB025",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB025",
+            "target_id": "LIB026",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB026",
+            "target_id": "LIB027",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB027",
+            "target_id": "LIB028",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB028",
+            "target_id": "LIB029",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB029",
+            "target_id": "LIB030",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB030",
+            "target_id": "LIB031",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB031",
+            "target_id": "LIB032",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB032",
+            "target_id": "LIB033",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB033",
+            "target_id": "LIB034",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB034",
+            "target_id": "LIB035",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB035",
+            "target_id": "LIB036",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB036",
+            "target_id": "LIB037",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB037",
+            "target_id": "LIB038",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB038",
+            "target_id": "LIB039",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB039",
+            "target_id": "LIB040",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB040",
+            "target_id": "LIB041",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB041",
+            "target_id": "LIB042",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB042",
+            "target_id": "LIB043",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB043",
+            "target_id": "LIB044",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB044",
+            "target_id": "LIB045",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB045",
+            "target_id": "LIB046",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB046",
+            "target_id": "LIB047",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB047",
+            "target_id": "LIB048",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB048",
+            "target_id": "LIB049",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB049",
+            "target_id": "LIB050",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB050",
+            "target_id": "LIB051",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB051",
+            "target_id": "LIB052",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB052",
+            "target_id": "LIB053",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB053",
+            "target_id": "LIB054",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB054",
+            "target_id": "LIB055",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB055",
+            "target_id": "LIB056",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB056",
+            "target_id": "LIB057",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB057",
+            "target_id": "LIB058",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB058",
+            "target_id": "LIB059",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB059",
+            "target_id": "LIB060",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB060",
+            "target_id": "LIB061",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB061",
+            "target_id": "LIB062",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB062",
+            "target_id": "LIB063",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB063",
+            "target_id": "LIB064",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB064",
+            "target_id": "LIB065",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB065",
+            "target_id": "LIB066",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB066",
+            "target_id": "LIB067",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB067",
+            "target_id": "LIB068",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB068",
+            "target_id": "LIB069",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB069",
+            "target_id": "LIB070",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB070",
+            "target_id": "LIB071",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB071",
+            "target_id": "LIB072",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB072",
+            "target_id": "LIB073",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB073",
+            "target_id": "LIB074",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB074",
+            "target_id": "LIB075",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB075",
+            "target_id": "LIB076",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB076",
+            "target_id": "LIB077",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB077",
+            "target_id": "LIB078",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB078",
+            "target_id": "LIB079",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB079",
+            "target_id": "LIB080",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB080",
+            "target_id": "LIB081",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB081",
+            "target_id": "LIB082",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB082",
+            "target_id": "LIB083",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB083",
+            "target_id": "LIB084",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB084",
+            "target_id": "LIB085",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB085",
+            "target_id": "LIB086",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB086",
+            "target_id": "LIB087",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB087",
+            "target_id": "LIB088",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB088",
+            "target_id": "LIB089",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB089",
+            "target_id": "LIB090",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB090",
+            "target_id": "LIB091",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB091",
+            "target_id": "LIB092",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB092",
+            "target_id": "LIB093",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB093",
+            "target_id": "LIB094",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB094",
+            "target_id": "LIB095",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB095",
+            "target_id": "LIB096",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB096",
+            "target_id": "LIB097",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB097",
+            "target_id": "LIB098",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB098",
+            "target_id": "LIB099",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB099",
+            "target_id": "LIB100",
+            "source_type": "Component",
+            "target_type": "Component"
+        },
+        {
+            "source_id": "LIB001",
+            "target_id": "LIB003",
+            "source_type": "Component",
+            "target_type": "Component"
+        }
+    ],
+    "vulnerabilities": [
+        {
+            "id": "CVE-2026-1001",
+            "description": "Vulnerability number 1",
+            "severity": "CRITICAL"
+        },
+        {
+            "id": "CVE-2026-1002",
+            "description": "Vulnerability number 2",
+            "severity": "HIGH"
+        },
+        {
+            "id": "CVE-2026-1003",
+            "description": "Vulnerability number 3",
+            "severity": "LOW"
+        },
+        {
+            "id": "CVE-2026-1004",
+            "description": "Vulnerability number 4",
+            "severity": "LOW"
+        },
+        {
+            "id": "CVE-2026-1005",
+            "description": "Vulnerability number 5",
+            "severity": "HIGH"
+        }
+    ],
+    "has_vuln": [
+        {
+            "lib_id": "LIB023",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB075",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB034",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB005",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB014",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB077",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB056",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB045",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB094",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB041",
+            "cve_id": "CVE-2026-1001"
+        },
+        {
+            "lib_id": "LIB056",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB078",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB066",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB015",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB050",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB074",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB025",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB033",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB006",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB091",
+            "cve_id": "CVE-2026-1002"
+        },
+        {
+            "lib_id": "LIB056",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB001",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB067",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB069",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB088",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB093",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB095",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB086",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB026",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB047",
+            "cve_id": "CVE-2026-1003"
+        },
+        {
+            "lib_id": "LIB056",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB009",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB086",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB043",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB080",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB041",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB085",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB016",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB093",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB039",
+            "cve_id": "CVE-2026-1004"
+        },
+        {
+            "lib_id": "LIB065",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB040",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB086",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB053",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB042",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB052",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB090",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB038",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB071",
+            "cve_id": "CVE-2026-1005"
+        },
+        {
+            "lib_id": "LIB017",
+            "cve_id": "CVE-2026-1005"
+        }
+    ]
+}
