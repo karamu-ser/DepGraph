@@ -1,141 +1,98 @@
 # DepGraph
 
-> **Projet P09** : Conception d'un système d'analyse des dépendances logicielles et des vulnérabilités.
+DepGraph présente les applications vulnérables à partir d'un graphe Neo4j. Les données existantes utilisent les labels `Application`, `Component` et `Vulnerability`, avec les relations `DEPENDS_ON` et `HAS_VULN`.
 
-Système d'analyse de dépendances logicielles et d'impact de vulnérabilités basé sur une base de données orientée graphe (Neo4j).
-
-## Contexte et problématique
-
-Dans un parc applicatif d'entreprise, les composants logiciels reposent sur de nombreuses bibliothèques tierces, elles-mêmes interdépendantes. Lorsqu'une vulnérabilité (CVE) affecte une bibliothèque, identifier l'ensemble des applications touchées (directement ou par transitivité) s'avère complexe et coûteux avec des bases relationnelles classiques.
-
-DepGraph modélise ce réseau de dépendances sous forme de graphe afin d'identifier rapidement les applications impactées et de visualiser les chaînes de dépendance.
-
-## Architecture
+## Fonctionnement
 
 ```text
-[Fichiers CSV] --> [Script d'import] --> [Neo4j Community]
-                                               |
-                                     [Requêtes Cypher]
-                                               |
-                                          [FastAPI]
-                                               |
-                                    [Streamlit + pyvis]
+data/data.json -> src/import_data.py -> Neo4j -> API FastAPI -> interface Streamlit
 ```
 
-## Modèle graphe
+- `data/data.json` contient le jeu de données réalisé pour le projet.
+- `src/generate_data.py` peut régénérer ce même jeu ; il ne crée pas une autre source de données.
+- `src/import_data.py` lit `data/data.json` et crée les nœuds et relations dans le Neo4j configuré.
+- `api/main.py` interroge ce même graphe. Elle ne contient aucune copie des données.
+- `ui/app.py` appelle uniquement l'API FastAPI. Elle ne se connecte pas directement à Neo4j.
 
-- **Nœuds** : `App`, `Lib`, `CVE`
-- **Relations** :
-  - `(:App)-[:DEPENDS_ON]->(:Lib)`
-  - `(:Lib)-[:DEPENDS_ON]->(:Lib)`
-  - `(:Lib)-[:HAS_VULN]->(:CVE)`
+L'import crée les nœuds `Application`, `Component` et `Vulnerability`. Les applications et composants sont reliés par `DEPENDS_ON` dans le sens décrit par `source_id -> target_id`. Les composants vulnérables sont reliés aux vulnérabilités par `Component -[:HAS_VULN]-> Vulnerability`.
 
-## Technologies
+## Installation
 
-- **Base de données** : Neo4j Community, Neo4j Browser
-- **Backend & Analyse** : Python, Cypher, FastAPI
-- **Visualisation & Interface** : Streamlit, pyvis
+Prérequis : Python 3.10+, Neo4j Community Edition et GNU Make.
 
-## Structure du projet
+```bash
+cp .env.example .env
+make install
+```
+
+Dans `.env`, renseignez au minimum :
 
 ```text
-DepGraph/
-├── data/                  # Fichiers CSV générés
-├── scripts/
-│   ├── generate_data.py   # Génération du jeu de données synthétique
-│   └── import_neo4j.py    # Import des données dans Neo4j
-├── api/
-│   └── main.py            # Endpoints FastAPI
-├── ui/
-│   └── app.py             # Interface Streamlit et graphe pyvis
-├── requirements.txt
-└── README.md
+NEO4J_PASSWORD=votre_mot_de_passe
+NEO4J_URI=bolt://localhost:7687
+NEO4J_USER=neo4j
+NEO4J_DATABASE=neo4j
 ```
 
-## Installation et exécution
+Les scripts `src/connect_neo4j.py` et `src/import_data.py` lisent également ce fichier. Les variables exportées dans le terminal gardent la priorité sur celles de `.env`.
 
-### 1. Démarrer Neo4j
+Démarrez Neo4j, puis importez les données existantes :
+
 ```bash
-neo4j start
+python3 src/import_data.py
 ```
-Accès à l'interface Neo4j Browser : `http://localhost:7474`
 
-### 2. Environnement virtuel et dépendances
+## Lancement
+
+Avec les deux services :
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+make
 ```
 
-### 3. Génération et import des données
-Jeu de données : 100 composants, 250 dépendances, 5 vulnérabilités.
+L'interface s'ouvre sur `http://localhost:8501`. Le navigateur par défaut est utilisé.
+
+Pour lancer séparément :
+
 ```bash
-python scripts/generate_data.py
-python scripts/import_neo4j.py
+make api
+make ui
+make stop
 ```
 
-### 4. Démarrage des services
-Lancer l'API FastAPI :
+## Lire l'interface
+
+Sélectionnez une CVE dans la liste déroulante. Le résumé indique sa sévérité et le nombre d'applications impactées.
+
+Le graphe est limité aux chemins utiles pour la CVE sélectionnée :
+
+- bleu : `Application`
+- jaune : `Component`
+- rouge : `Vulnerability`
+- flèche `DEPENDS_ON` : dépendance entre application ou composants
+- flèche `HAS_VULN` : relation du composant vulnérable vers la CVE
+
+Lisez une chaîne dans le sens des flèches : `Application -> Component -> Vulnerability`.
+
+## API
+
+- `GET /health` : vérifie FastAPI et Neo4j.
+- `GET /apps` : liste les applications.
+- `GET /vulns` : liste les CVE et sévérités.
+- `GET /vuln/{cve_id}/impact` : applications, composants vulnérables et chemins.
+- `GET /paths?app=application_1&lib=library_1` : chemins entre une application et un composant.
+
+Exemple :
+
 ```bash
-uvicorn api.main:app --reload --port 8000
+curl http://127.0.0.1:8000/vuln/CVE-2026-1001/impact
 ```
 
-Dans un second terminal, lancer l'interface Streamlit :
-```bash
-streamlit run ui/app.py
-```
-Interface accessible sur `http://localhost:8501`.
+La documentation interactive est disponible sur `http://127.0.0.1:8000/docs`.
 
-## Requêtes Cypher de référence
+## Erreurs fréquentes
 
-### Dépendances indirectes d'une application
-```cypher
-MATCH (a:App {name: 'App1'})-[:DEPENDS_ON*2..]->(l:Lib)
-RETURN DISTINCT a.name AS app, l.name AS indirect_lib;
-```
-
-### Applications impactées par une vulnérabilité
-```cypher
-MATCH (a:App)-[:DEPENDS_ON*1..]->(l:Lib)-[:HAS_VULN]->(v:CVE {id: 'CVE-2024-0001'})
-RETURN DISTINCT a.name AS impacted_app, v.id AS vuln;
-```
-
-### Chemins de dépendance vers une bibliothèque
-```cypher
-MATCH p = (a:App {name: 'App1'})-[:DEPENDS_ON*1..]->(l:Lib {name: 'Lib42'})
-RETURN p;
-```
-
-## Points d'entrée de l'API
-
-- `GET /vulns` : Liste des vulnérabilités.
-- `GET /apps` : Liste des applications.
-- `GET /vuln/{id}/impact` : Applications impactées par la vulnérabilité `{id}`.
-- `GET /paths?app=...&lib=...` : Chemins reliant une application à une bibliothèque.
-
-### Exemple de réponse (`GET /vuln/CVE-2024-0001/impact`)
-```json
-{
-  "cve_id": "CVE-2024-0001",
-  "impacted_apps_count": 2,
-  "impacted_apps": [
-    { "app": "App1", "path": ["App1", "Lib10", "Lib42"] },
-    { "app": "App7", "path": ["App7", "Lib42"] }
-  ]
-}
-```
-
-## Équipe et rôles
-
-Projet P09 :
-- **[:)]** : Génération des données, base Neo4j, script d'import, requêtes Cypher.
-- **[:(]** : API FastAPI, interface Streamlit/pyvis, rédaction du rapport.
-
-## Livrables
-
-- [ ] Données synthétiques (100 composants, 250 dépendances, 5 vulnérabilités)
-- [ ] Scripts d'ingestion et modélisation Neo4j
-- [ ] Requêtes d'analyse d'impact Cypher
-- [ ] API backend FastAPI
-- [ ] Interface de visualisation Streamlit + pyvis
-- [ ] Rapport écrit et présentation orale
+- Mot de passe absent : renseignez `NEO4J_PASSWORD` dans `.env`.
+- Neo4j inaccessible : vérifiez que Neo4j est démarré sur le port 7687.
+- Aucun résultat : vérifiez que les données ont été importées.
+- API indisponible : démarrez FastAPI avec `make api`.
