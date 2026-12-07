@@ -1,6 +1,23 @@
 import os
 import json
 from pathlib import Path
+
+
+def load_env_file() -> None:
+    """Charge les variables simples de .env pour utiliser la même Neo4j que l'API."""
+    env_path = Path(__file__).resolve().parent.parent / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+load_env_file()
+
 # Chemin du fichier JSON
 json_path = Path(__file__).resolve().parent.parent / "data" / "data.json"
 # Lire les données
@@ -14,9 +31,10 @@ print("Vulnérabilités :", len(data["vulnerabilities"]))
 print("Relations HAS_VULN :", len(data["has_vuln"]))
 from neo4j import GraphDatabase
 # Informations de connexion
-URI = "bolt://localhost:7687"
-USER = "neo4j"
+URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+USER = os.getenv("NEO4J_USER", "neo4j")
 PASSWORD = os.getenv("NEO4J_PASSWORD")
+DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
 if not PASSWORD:
    raise ValueError("NEO4J_PASSWORD n'est pas definie")
 
@@ -27,6 +45,7 @@ driver = GraphDatabase.driver(
 
 # Création des applications
 def create_applications(tx, applications):
+    """Crée les nœuds Application avec leurs propriétés id et name."""
     tx.run("""
         UNWIND $applications AS app
         MERGE (a:Application {id: app.id})
@@ -35,6 +54,7 @@ def create_applications(tx, applications):
 
 # Création des composants
 def create_components(tx, components):
+    """Crée les nœuds Component avec les propriétés id, name et version."""
     tx.run("""
         UNWIND $components AS comp
         MERGE (c:Component {id: comp.id})
@@ -43,6 +63,7 @@ def create_components(tx, components):
     """, components=components)
 # Création des relations DEPENDS_ON
 def create_dependencies(tx, dependencies):
+    """Crée les relations DEPENDS_ON dans le sens source -> cible du JSON."""
     tx.run("""
         UNWIND $dependencies AS dep
 
@@ -54,6 +75,7 @@ def create_dependencies(tx, dependencies):
 
     # Création des vulnérabilités
 def create_vulnerabilities(tx, vulnerabilities):
+    """Crée les nœuds Vulnerability avec description et sévérité."""
     tx.run("""
         UNWIND $vulnerabilities AS vuln
         MERGE (v:Vulnerability {id: vuln.id})
@@ -63,6 +85,7 @@ def create_vulnerabilities(tx, vulnerabilities):
 
 # Création des relations HAS_VULN
 def create_has_vuln(tx, has_vuln):
+    """Relie chaque Component à son Vulnerability par HAS_VULN."""
     tx.run("""
         UNWIND $has_vuln AS item
         MATCH (c:Component {id: item.lib_id})
@@ -70,7 +93,7 @@ def create_has_vuln(tx, has_vuln):
         MERGE (c)-[:HAS_VULN]->(v)
     """, has_vuln=has_vuln)
     # Importation dans Neo4j
-with driver.session() as session:
+with driver.session(database=DATABASE) as session:
     session.execute_write(create_applications, data["applications"])
     session.execute_write(create_components, data["components"])
     session.execute_write( create_dependencies, data["dependencies"])

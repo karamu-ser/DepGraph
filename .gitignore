@@ -1,7 +1,20 @@
-.env 
+.env
 .env.*
-! .env.exemple
+!.env.example
+
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
 .venv/
 venv/
+
+*.pid
+.services.pid
+
+.streamlit/secrets.toml
+
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
