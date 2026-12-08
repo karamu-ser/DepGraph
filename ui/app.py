@@ -67,21 +67,43 @@ def draw_graph(cve_id: str, impacted_apps: list[dict]) -> None:
         height="430px",
         width="100%",
         directed=True,
-        bgcolor="#ffffff",
-        font_color="#202124",
+        bgcolor="#0b1220",
+        font_color="#e5edf8",
+        cdn_resources="in_line",
     )
-    network.toggle_physics(True)
     network.set_options("""
     {
       "edges": {
-        "arrows": {"to": {"enabled": true, "scaleFactor": 0.6}},
-        "color": {"color": "#9aa0a6"},
-        "font": {"size": 11, "color": "#455a64", "align": "middle"}
+        "arrows": {"to": {"enabled": true, "scaleFactor": 0.8}},
+        "color": {"color": "#64748b", "highlight": "#bfdbfe", "hover": "#93c5fd"},
+        "font": {"size": 12, "color": "#cbd5e1", "strokeWidth": 3, "strokeColor": "#0b1220", "align": "middle"},
+        "smooth": {"enabled": true, "type": "cubicBezier", "forceDirection": "horizontal", "roundness": 0.35},
+        "width": 2
       },
-      "nodes": {"font": {"size": 13}},
+      "nodes": {
+        "font": {"face": "Arial", "size": 16, "bold": {"color": "#f8fafc"}},
+        "borderWidth": 2,
+        "shadow": {"enabled": true, "color": "rgba(0, 0, 0, 0.35)", "size": 8, "x": 0, "y": 3}
+      },
+      "layout": {
+        "improvedLayout": true,
+        "hierarchical": {
+          "enabled": true,
+          "direction": "LR",
+          "sortMethod": "directed",
+          "levelSeparation": 230,
+          "nodeSpacing": 190,
+          "treeSpacing": 220,
+          "blockShifting": true,
+          "edgeMinimization": true,
+          "parentCentralization": true
+        }
+      },
       "physics": {
-        "barnesHut": {"gravitationalConstant": -2200, "springLength": 150},
-        "minVelocity": 0.75
+        "enabled": true,
+        "solver": "hierarchicalRepulsion",
+        "hierarchicalRepulsion": {"nodeDistance": 180, "centralGravity": 0.1, "springLength": 150, "springConstant": 0.01, "damping": 0.09},
+        "stabilization": {"enabled": true, "iterations": 1000, "fit": true}
       }
     }
     """)
@@ -89,20 +111,63 @@ def draw_graph(cve_id: str, impacted_apps: list[dict]) -> None:
     added_nodes: set[str] = set()
     added_edges: set[tuple[str, str, str]] = set()
 
-    def add_node(node_id: str, label: str, color: str, shape: str) -> None:
+    def add_node(
+        node_id: str,
+        label: str,
+        color: str,
+        border: str,
+        shape: str,
+        font_color: str = "#f8fafc",
+        size: int = 26,
+        title: str = "",
+    ) -> None:
         """Ajoute une seule fois un nœud identifié par son nom."""
         if node_id not in added_nodes:
-            network.add_node(node_id, label=label, title=label, color=color, shape=shape)
+            network.add_node(
+                node_id,
+                label=label,
+                title=title or label,
+                color={
+                    "background": color,
+                    "border": border,
+                    "highlight": {"background": color, "border": "#ffffff"},
+                    "hover": {"background": color, "border": "#ffffff"},
+                },
+                shape=shape,
+                size=size,
+                borderWidth=2,
+                borderWidthSelected=4,
+                font={"color": font_color, "size": 16},
+                widthConstraint={"maximum": 210},
+                margin=12,
+            )
             added_nodes.add(node_id)
 
-    def add_edge(source: str, target: str, label: str) -> None:
+    def add_edge(source: str, target: str, label: str, color: str) -> None:
         """Ajoute une relation une seule fois pour éviter un graphe redondant."""
         key = (source, target, label)
         if key not in added_edges:
-            network.add_edge(source, target, label=label)
+            network.add_edge(
+                source,
+                target,
+                label=label,
+                title=label,
+                color={"color": color, "highlight": "#f8fafc", "hover": "#f8fafc"},
+                width=2.5,
+                font={"size": 11, "color": "#e2e8f0", "strokeWidth": 3, "strokeColor": "#0b1220"},
+            )
             added_edges.add(key)
 
-    add_node(cve_id, cve_id, "#d32f2f", "diamond")
+    cve_node_id = f"vulnerability::{cve_id}"
+    add_node(
+        cve_node_id,
+        cve_id,
+        "#dc3545",
+        "#ff7b86",
+        "diamond",
+        size=34,
+        title=f"Selected vulnerability: {cve_id}",
+    )
 
     unique_paths: list[list[str]] = []
     for item in impacted_apps:
@@ -114,21 +179,34 @@ def draw_graph(cve_id: str, impacted_apps: list[dict]) -> None:
 
     for path in unique_paths:
         app_name = path[0]
-        add_node(app_name, app_name, "#1976d2", "box")
-        previous = app_name
+        app_node_id = f"application::{app_name}"
+        add_node(
+            app_node_id,
+            app_name,
+            "#2563eb",
+            "#60a5fa",
+            "box",
+            title=f"Application: {app_name}",
+        )
+        previous_node_id = app_node_id
 
         for index, name in enumerate(path):
             if index == 0:
                 continue
-            if index == len(path) - 1:
-                add_node(name, name, "#edb100", "ellipse")
-            else:
-                add_node(name, name, "#edb100", "ellipse")
-            add_edge(previous, name, "DEPENDS_ON")
-            previous = name
+            component_node_id = f"component::{name}"
+            add_node(
+                component_node_id,
+                name,
+                "#facc15",
+                "#fde047",
+                "dot",
+                font_color="#172033",
+                title=f"Component: {name}",
+            )
+            add_edge(previous_node_id, component_node_id, "DEPENDS_ON", "#60a5fa")
+            previous_node_id = component_node_id
 
-        vulnerable_component = path[-1]
-        add_edge(vulnerable_component, cve_id, "HAS_VULN")
+        add_edge(previous_node_id, cve_node_id, "HAS_VULN", "#fb7185")
 
     output = "/tmp/depgraph_network.html"
     network.save_graph(output)
@@ -137,13 +215,15 @@ def draw_graph(cve_id: str, impacted_apps: list[dict]) -> None:
 
 
 def render_legend() -> None:
-    """Affiche une légende compacte indiquant les trois couleurs du graphe."""
+    """Affiche les types de nœuds et le sens des relations du graphe."""
     st.markdown(
         """
-        <div style="display:flex;gap:18px;align-items:center;margin:8px 0 12px 0;">
-          <span><b style="color:#1976d2;">&#9632;</b> Application</span>
-          <span><b style="color:#edb100;">&#9679;</b> Component</span>
-          <span><b style="color:#d32f2f;">&#9670;</b> Vulnerability</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 14px;padding:12px 16px;border:1px solid #253247;border-radius:10px;background:#111b2b;color:#dbe5f2;font-size:13px;">
+          <span><b style="color:#60a5fa;">&#9632;</b>&nbsp; Application</span>
+          <span><b style="color:#facc15;">&#9679;</b>&nbsp; Component</span>
+          <span><b style="color:#fb7185;">&#9670;</b>&nbsp; Vulnerability</span>
+          <span style="color:#94a3b8;">&#8594;&nbsp; DEPENDS_ON</span>
+          <span style="color:#94a3b8;">&#8594;&nbsp; HAS_VULN</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -157,6 +237,27 @@ st.markdown(
 )
 api_get("/health")
 st.caption("API FastAPI et Neo4j accessibles")
+
+stats = api_get("/stats")
+stats_columns = st.columns(5)
+with stats_columns[0]:
+    st.metric("Applications", stats["applications"])
+with stats_columns[1]:
+    st.metric("Components", stats["components"])
+with stats_columns[2]:
+    st.metric("Vulnerabilities", stats["vulnerabilities"])
+with stats_columns[3]:
+    st.metric("DEPENDS_ON", stats["relationships"]["depends_on"]["total"])
+with stats_columns[4]:
+    st.metric("HAS_VULN", stats["relationships"]["has_vuln"]["total"])
+
+st.caption(
+    "DEPENDS_ON: "
+    f"{stats['relationships']['depends_on']['application_to_component']} Application → Component + "
+    f"{stats['relationships']['depends_on']['component_to_component']} Component → Component. "
+    "HAS_VULN: "
+    f"{stats['relationships']['has_vuln']['component_to_vulnerability']} Component → Vulnerability."
+)
 
 vulns_data = api_get("/vulns")
 vulnerabilities = vulns_data["vulnerabilities"]

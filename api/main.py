@@ -1,13 +1,14 @@
 """API FastAPI donnant accès aux applications, vulnérabilités et chemins du graphe Neo4j."""
 
 import os
+import logging
 from contextlib import asynccontextmanager
 from typing import Any
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from neo4j import GraphDatabase
-from neo4j.exceptions import Neo4jError, ServiceUnavailable
+from neo4j.exceptions import ServiceUnavailable, SessionExpired
 
 
 def load_env_file() -> None:
@@ -29,15 +30,30 @@ NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
+MAX_IDENTIFIER_LENGTH = 255
+logger = logging.getLogger(__name__)
 
 driver = None
 
 
+def validate_identifier(value: str, field_name: str) -> None:
+    """Reject blank or excessively long resource identifiers."""
+    if not value.strip() or len(value) > MAX_IDENTIFIER_LENGTH:
+        raise HTTPException(
+            status_code=422,
+            detail=f"{field_name} must be non-empty and no longer than {MAX_IDENTIFIER_LENGTH} characters.",
+        )
+
+
 def neo4j_error(exc: Exception) -> HTTPException:
-    """Convertit une erreur Neo4j en erreur HTTP lisible."""
-    if isinstance(exc, (ServiceUnavailable, Neo4jError)):
-        return HTTPException(status_code=503, detail="Neo4j est inaccessible ou a refusé la requête.")
-    return HTTPException(status_code=500, detail=f"Erreur interne lors de l'accès à Neo4j : {exc}")
+    """Log the internal error and return a safe HTTP response."""
+    logger.error(
+        "API database operation failed",
+        exc_info=(type(exc), exc, exc.__traceback__),
+    )
+    if isinstance(exc, (ServiceUnavailable, SessionExpired)):
+        return HTTPException(status_code=503, detail="Neo4j est indisponible.")
+    return HTTPException(status_code=500, detail="Erreur interne du serveur.")
 
 
 @asynccontextmanager
@@ -76,7 +92,8 @@ def health() -> dict[str, str]:
     if driver is None:
         raise HTTPException(status_code=503, detail="Le driver Neo4j n'est pas initialisé.")
     try:
-        driver.verify_connectivity()
+        with driver.session(database=NEO4J_DATABASE) as session:
+            session.run("RETURN 1").consume()
         return {"status": "ok", "neo4j": "accessible"}
     except Exception as exc:
         raise neo4j_error(exc) from exc
@@ -96,6 +113,73 @@ def list_apps() -> dict[str, Any]:
         with driver.session(database=NEO4J_DATABASE) as session:
             rows = session.run(query).data()
         return {"apps": rows, "count": len(rows)}
+    except Exception as exc:
+        raise neo4j_error(exc) from exc
+
+
+@app.get("/stats")
+def graph_statistics() -> dict[str, Any]:
+    """Retourne les volumes réels de nœuds et de relations depuis Neo4j."""
+    if driver is None:
+        raise HTTPException(status_code=503, detail="Neo4j n'est pas configuré.")
+    query = """
+    CALL {
+        MATCH (n:Application)
+        RETURN count(n) AS applications
+    }
+    CALL {
+        MATCH (n:Component)
+        RETURN count(n) AS components
+    }
+    CALL {
+        MATCH (n:Vulnerability)
+        RETURN count(n) AS vulnerabilities
+    }
+    CALL {
+        MATCH ()-[r:DEPENDS_ON]->()
+        RETURN count(r) AS depends_on
+    }
+    CALL {
+        MATCH (:Application)-[r:DEPENDS_ON]->(:Component)
+        RETURN count(r) AS application_to_component
+    }
+    CALL {
+        MATCH (:Component)-[r:DEPENDS_ON]->(:Component)
+        RETURN count(r) AS component_to_component
+    }
+    CALL {
+        MATCH ()-[r:HAS_VULN]->()
+        RETURN count(r) AS has_vuln
+    }
+    CALL {
+        MATCH (:Component)-[r:HAS_VULN]->(:Vulnerability)
+        RETURN count(r) AS component_to_vulnerability
+    }
+    RETURN applications, components, vulnerabilities, depends_on,
+           application_to_component, component_to_component,
+           has_vuln, component_to_vulnerability
+    """
+    try:
+        with driver.session(database=NEO4J_DATABASE) as session:
+            row = session.run(query).single()
+        if row is None:
+            raise RuntimeError("The graph statistics query returned no record.")
+        return {
+            "applications": row["applications"],
+            "components": row["components"],
+            "vulnerabilities": row["vulnerabilities"],
+            "relationships": {
+                "depends_on": {
+                    "total": row["depends_on"],
+                    "application_to_component": row["application_to_component"],
+                    "component_to_component": row["component_to_component"],
+                },
+                "has_vuln": {
+                    "total": row["has_vuln"],
+                    "component_to_vulnerability": row["component_to_vulnerability"],
+                },
+            },
+        }
     except Exception as exc:
         raise neo4j_error(exc) from exc
 
@@ -121,9 +205,15 @@ def list_vulnerabilities() -> dict[str, Any]:
 @app.get("/vuln/{cve_id}/impact")
 def vulnerability_impact(cve_id: str) -> dict[str, Any]:
     """Retourne les applications impactées, les composants vulnérables et chaque chemin de dépendance."""
+    validate_identifier(cve_id, "cve_id")
     if driver is None:
         raise HTTPException(status_code=503, detail="Neo4j n'est pas configuré.")
-    check_query = "MATCH (v:Vulnerability {id: $cve_id}) RETURN v.id AS cve_id"
+    summary_query = """
+    MATCH (v:Vulnerability {id: $cve_id})
+    OPTIONAL MATCH (c:Component)-[:HAS_VULN]->(v)
+    OPTIONAL MATCH (a:Application)-[:DEPENDS_ON*1..8]->(c)
+    RETURN v.severity AS severity, count(DISTINCT a.id) AS impacted_apps_count
+    """
     impact_query = """
     MATCH (v:Vulnerability {id: $cve_id})
     MATCH (c:Component)-[:HAS_VULN]->(v)
@@ -136,19 +226,14 @@ def vulnerability_impact(cve_id: str) -> dict[str, Any]:
     """
     try:
         with driver.session(database=NEO4J_DATABASE) as session:
-            exists = session.run(check_query, cve_id=cve_id).single()
-            if exists is None:
+            summary = session.run(summary_query, cve_id=cve_id).single()
+            if summary is None:
                 raise HTTPException(status_code=404, detail=f"La vulnérabilité {cve_id} n'existe pas.")
             rows = session.run(impact_query, cve_id=cve_id).data()
-            severity_row = session.run(
-                "MATCH (v:Vulnerability {id: $cve_id}) RETURN v.severity AS severity",
-                cve_id=cve_id,
-            ).single()
-        severity = severity_row["severity"] if severity_row else None
         return {
             "cve_id": cve_id,
-            "severity": severity,
-            "impacted_apps_count": len({row["app_id"] for row in rows}),
+            "severity": summary["severity"],
+            "impacted_apps_count": summary["impacted_apps_count"],
             "impacted_apps": rows,
         }
     except HTTPException:
@@ -159,10 +244,22 @@ def vulnerability_impact(cve_id: str) -> dict[str, Any]:
 
 @app.get("/paths")
 def dependency_paths(
-    app: str = Query(..., description="Nom ou identifiant de l'application"),
-    lib: str = Query(..., description="Nom ou identifiant du composant"),
+    app: str = Query(
+        ...,
+        min_length=1,
+        max_length=MAX_IDENTIFIER_LENGTH,
+        description="Nom ou identifiant de l'application",
+    ),
+    lib: str = Query(
+        ...,
+        min_length=1,
+        max_length=MAX_IDENTIFIER_LENGTH,
+        description="Nom ou identifiant du composant",
+    ),
 ) -> dict[str, Any]:
     """Retourne jusqu'à 50 chemins DEPENDS_ON reliant une Application à un Component."""
+    validate_identifier(app, "app")
+    validate_identifier(lib, "lib")
     if driver is None:
         raise HTTPException(status_code=503, detail="Neo4j n'est pas configuré.")
     app_query = """
